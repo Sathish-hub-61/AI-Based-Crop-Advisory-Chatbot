@@ -4,16 +4,21 @@ Handles user inputs, generates prompts, and interacts with OpenRouter API.
 """
 
 from flask import Flask, request, jsonify, render_template
+import os
+from dotenv import load_dotenv
 import requests
 from prompts import generate_prompt
 
 app = Flask(__name__)
 
+# Load environment variables from .env
+load_dotenv()
+
 # OpenRouter API configuration
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
-# Note: Replace 'YOUR_OPENROUTER_API_KEY' with your actual API key from OpenRouter
-OPENROUTER_API_KEY = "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"  # Get from https://openrouter.ai/keys
-MODEL = "meta-llama/llama-3.2-3b-instruct:free"  # Free tier model
+OPENROUTER_API_KEY = os.getenv('API_KEY')
+# Fallback to the same model if not set in environment
+MODEL = os.getenv('MODEL', 'meta-llama/llama-3.2-3b-instruct:free')
 
 @app.route('/')
 def index():
